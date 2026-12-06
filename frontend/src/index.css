@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Theme tokens (RGB channels so Tailwind opacity modifiers work) ----- */
+:root {
+  --c-bg-rgb: 245 246 248;
+  --c-surface-rgb: 255 255 255;
+  --c-raised-rgb: 238 241 245;
+  --c-line-rgb: 226 230 236;
+  --c-line-strong-rgb: 198 205 216;
+  --c-ink-rgb: 18 21 26;
+  --c-muted-rgb: 90 100 114;
+  --c-faint-rgb: 139 149 165;
+  --c-accent-rgb: 13 148 136;
+  --c-accent-soft-rgb: 217 243 239;
+  --c-accent-ink-rgb: 255 255 255;
+
+  /* Plain colours for inline styles / chart tooltips. */
+  --c-bg: #f5f6f8;
+  --c-surface: #ffffff;
+  --c-raised: #eef1f5;
+  --c-line: #e2e6ec;
+  --c-line-strong: #c6cdd8;
+  --c-ink: #12151a;
+  --c-muted: #5a6472;
+  --c-faint: #8b95a5;
+  --c-accent: #0d9488;
+  --c-accent-soft: #d9f3ef;
+  --c-accent-ink: #ffffff;
+}
+
+.dark {
+  --c-bg-rgb: 11 14 20;
+  --c-surface-rgb: 18 22 31;
+  --c-raised-rgb: 26 32 41;
+  --c-line-rgb: 35 43 55;
+  --c-line-strong-rgb: 55 66 79;
+  --c-ink-rgb: 231 236 243;
+  --c-muted-rgb: 152 164 181;
+  --c-faint-rgb: 107 119 135;
+  --c-accent-rgb: 45 212 191;
+  --c-accent-soft-rgb: 16 49 46;
+  --c-accent-ink-rgb: 4 32 29;
+
+  --c-bg: #0b0e14;
+  --c-surface: #12161f;
+  --c-raised: #1a2029;
+  --c-line: #232b37;
+  --c-line-strong: #37424f;
+  --c-ink: #e7ecf3;
+  --c-muted: #98a4b5;
+  --c-faint: #6b7787;
+  --c-accent: #2dd4bf;
+  --c-accent-soft: #10312e;
+  --c-accent-ink: #04201d;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-app text-ink antialiased;
+}
+
+/* Thin, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line-strong-rgb)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line-strong-rgb));
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-surface shadow-card;
+  }
+
+  .label {
+    @apply block text-2xs font-semibold uppercase tracking-wide text-faint;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-2xs font-medium;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink
+      placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2
+      focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  select.field {
+    @apply cursor-pointer pr-8;
+  }
+
+  textarea.field {
+    @apply resize-y leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent
+      bg-accent px-3 py-2 font-medium text-accent-ink transition hover:opacity-90
+      focus:outline-none focus:ring-2 focus:ring-accent/40
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line
+      bg-surface font-medium text-ink transition hover:bg-raised focus:outline-none
+      focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent
+      bg-transparent font-medium text-muted transition hover:bg-raised hover:text-ink
+      focus:outline-none focus:ring-2 focus:ring-accent/25
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .link {
+    @apply text-accent underline-offset-2 hover:underline;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2
+      text-sm font-medium transition focus:outline-none
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .th {
+    @apply whitespace-nowrap px-3 py-2 text-left text-2xs font-semibold uppercase
+      tracking-wide text-faint;
+  }
+
+  .td {
+    @apply px-3 py-2.5 align-top text-sm;
+  }
+
+  .row-link {
+    @apply cursor-pointer transition hover:bg-raised;
+  }
+}
+
+/* React Flow chrome recoloured for both themes */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls-button {
+  background: rgb(var(--c-surface-rgb));
+  border-bottom: 1px solid rgb(var(--c-line-rgb));
+  color: rgb(var(--c-ink-rgb));
+  fill: rgb(var(--c-ink-rgb));
+}
+.react-flow__controls-button:hover {
+  background: rgb(var(--c-raised-rgb));
+}
+.react-flow__edge-text {
+  fill: rgb(var(--c-muted-rgb));
+  font-size: 9px;
+}
+.react-flow__handle {
+  opacity: 0;
+}

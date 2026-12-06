@@ -1,0 +1,28 @@
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Python
+myenv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Env & local data
+.env
+.env.local
+# .env.example is a committed template - keep it tracked.
+!.env.example
+.memorymesh/
+
+# Local docs
+docs/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
