@@ -1,0 +1,40 @@
+﻿
+
+=== MemoryMesh demonstration scenarios ===
+
+[PASS] Scenario 1 - Replacement  (decision=REPLACE)
+    ok decision is REPLACE
+    ok Python 3.12 is active
+    ok Python 3.10 is historical (not deleted)
+    ok history retained
+[PASS] Scenario 2 - Coexistence  (decision=COEXIST)
+    ok decision is COEXIST
+    ok PostgreSQL memory still active
+    ok MySQL memory active
+    ok contexts recorded
+[PASS] Scenario 3 - Modification  (decision=MODIFY)
+    ok decision is MODIFY
+    ok value updated to December 15
+    ok revision history preserved
+    ok revision counter incremented
+[PASS] Scenario 4 - Rejection  (decision=REJECT)
+    ok decision is REJECT
+    ok trusted memory still active with 3.12
+    ok Python 4.0 not active
+    ok rejected claim kept in audit record
+[PASS] Scenario 5 - Pending Review  (decision=PENDING_REVIEW)
+    ok decision is PENDING_REVIEW
+    ok both claims preserved
+    ok one claim pending review
+    ok existing claim not overwritten
+    ok open conflict queued for a human
+[PASS] Scenario 6 - Temporal Reasoning  (decision=COEXIST)
+    ok valid time recorded separately from recorded time
+    ok late-arriving fact detected
+    ok current query answered
+    ok historical query distinguishes time
+    - valid_from=2026-11-03 00:00:00
+
+6/6 scenarios passed
+
+
